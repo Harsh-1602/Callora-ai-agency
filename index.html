@@ -1,473 +1,616 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Callora — AI Agents & Automation for High-Ticket Businesses</title>
-    <meta name="description" content="Turn more leads into customers with AI agents and automations. We help clinics, lawyers, and D2C brands grow revenue without hiring more staff.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23F59E0B'/%3E%3Cstop offset='100%25' stop-color='%23EF4444'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='white' font-size='16' font-weight='bold' font-family='sans-serif'%3EC%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CALLORA — AI Automation Agency</title>
+  <meta name="description" content="We build AI systems that capture leads, book appointments, reduce no-shows, and produce scroll-stopping creatives. For clinics, agencies, and D2C brands.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23DFE104'/%3E%3Ctext x='16' y='23' text-anchor='middle' fill='%2309090B' font-size='20' font-weight='900' font-family='monospace'%3EC%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-    <div class="cursor-glow" id="cursorGlow"></div>
-    <div class="bg-noise"></div>
+  <!-- Noise overlay -->
+  <div class="noise" aria-hidden="true"></div>
 
-    <!-- ===== NAV ===== -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#" class="nav-logo">
-                <span class="logo-text">CALLORA</span>
-            </a>
-            <div class="nav-center">
-                <div class="nav-pill">
-                    <a href="#services" class="nav-link">Services</a>
-                    <a href="#how-it-works" class="nav-link">How It Works</a>
-                    <a href="#who" class="nav-link">About</a>
-                    <a href="#contact" class="nav-link">Contact</a>
-                </div>
-            </div>
-            <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" class="nav-cta">Get Started</a>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobileMenu">
-        <div class="mobile-menu-content">
-            <a href="#services" class="mobile-link">Services</a>
-            <a href="#how-it-works" class="mobile-link">How It Works</a>
-            <a href="#who" class="mobile-link">Who It's For</a>
-            <a href="#proof" class="mobile-link">About</a>
-            <a href="#contact" class="mobile-link">Contact</a>
-            <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" class="mobile-cta-btn">Get Started</a>
-        </div>
+  <!-- ════════ NAVBAR ════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">CALLORA<span class="blink">_</span></a>
+      <div class="nav__links" id="navLinks">
+        <a href="#work" class="nav__link">Work</a>
+        <a href="#services" class="nav__link">Services</a>
+        <a href="#process" class="nav__link">Process</a>
+        <a href="#team" class="nav__link">Team</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </div>
+      <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" rel="noopener" class="nav__cta">Book a Call</a>
+      <button class="nav__burger" id="navBurger" aria-label="Toggle menu">
+        <span></span><span></span>
+      </button>
     </div>
+  </nav>
 
-    <!-- ===== HERO ===== -->
-    <section class="hero" id="hero">
-        <div class="hero-aurora"></div>
-        <div class="hero-aurora-2"></div>
-        <div class="hero-orb hero-orb-1"></div>
-        <div class="hero-orb hero-orb-2"></div>
-        <div class="hero-orb hero-orb-3"></div>
+  <!-- Mobile overlay -->
+  <div class="mobile-overlay" id="mobileOverlay">
+    <div class="mobile-overlay__inner">
+      <a href="#work" class="mobile-overlay__link">Work</a>
+      <a href="#services" class="mobile-overlay__link">Services</a>
+      <a href="#process" class="mobile-overlay__link">Process</a>
+      <a href="#team" class="mobile-overlay__link">Team</a>
+      <a href="#contact" class="mobile-overlay__link">Contact</a>
+      <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" rel="noopener" class="mobile-overlay__cta">Book a Call</a>
+    </div>
+  </div>
 
-        <div class="container hero-content">
-            <div class="hero-badge">
-                <div class="badge-dot"></div>
-                <span>Now onboarding pilot clients — limited spots</span>
-            </div>
+  <!-- ════════ HERO ════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__container">
+      <div class="hero__badge" data-animate="fade-up">
+        <span class="hero__badge-dot"></span>
+        Now onboarding pilot clients — limited spots
+      </div>
 
-            <h1 class="hero-title">
-                <span class="line">Grow Revenue With</span>
-                <span class="line"><span class="gradient-text">AI Agents</span>, Automations</span>
-                <span class="line">& <span class="gradient-text-alt">Creative Intelligence</span></span>
-            </h1>
+      <h1 class="hero__title" id="heroTitle">
+        We Build <span class="hero__accent">AI Systems</span><br>
+        That Grow Your<br>
+        Revenue
+      </h1>
 
-            <p class="hero-subtitle">
-                We help clinics & high-ticket service businesses convert more leads and book
-                more appointments — and D2C brands produce scroll-stopping ad creatives at
-                scale. All powered by AI, without hiring more staff or expensive agencies.
-            </p>
+      <p class="hero__sub" data-animate="fade-up" data-delay="200">
+        AI agents that respond in under 2 minutes. Automated appointment booking. 
+        No-show reduction. Scroll-stopping ad creatives. All without hiring more staff.
+      </p>
 
-            <div class="hero-ctas">
-                <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" class="btn-glow">
-                    <span>Book a Free 30-Min Strategy Call</span>
-                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-                <a href="#services" class="btn-ghost">See What We Build</a>
-            </div>
+      <div class="hero__actions" data-animate="fade-up" data-delay="400">
+        <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" rel="noopener" class="btn btn--primary">
+          Free Strategy Call
+          <svg class="btn__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#work" class="btn btn--outline">See Our Work</a>
+      </div>
 
-            <!-- Floating stat numbers -->
-            <div class="hero-stats">
-                <div class="hero-stat glass">
-                    <div class="stat-glow amber"></div>
-                    <span class="stat-num" data-count="2847">0</span>
-                    <span class="stat-lbl">Leads Captured</span>
-                    <span class="stat-delta up">↑ 34%</span>
-                </div>
-                <div class="hero-stat glass">
-                    <div class="stat-glow purple"></div>
-                    <span class="stat-num" data-count="412">0</span>
-                    <span class="stat-lbl">Appointments Booked</span>
-                    <span class="stat-delta up">↑ 28%</span>
-                </div>
-                <div class="hero-stat glass">
-                    <div class="stat-glow cyan"></div>
-                    <span class="stat-num no-count">&lt;2<small>min</small></span>
-                    <span class="stat-lbl">Avg Response Time</span>
-                    <span class="stat-delta up">↓ 89%</span>
-                </div>
-            </div>
+      <div class="hero__stats" data-animate="fade-up" data-delay="600">
+        <div class="hero__stat">
+          <span class="hero__stat-num" data-count="34">0</span><span class="hero__stat-suffix">%</span>
+          <span class="hero__stat-label">More Consultations</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">&lt;2</span><span class="hero__stat-suffix">min</span>
+          <span class="hero__stat-label">Avg Response Time</span>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-num">24/7</span>
+          <span class="hero__stat-label">Always-On Systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ MARQUEE ════════ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>AI AGENTS</span><span class="marquee__dot"></span>
+      <span>LEAD CAPTURE</span><span class="marquee__dot"></span>
+      <span>AUTOMATION</span><span class="marquee__dot"></span>
+      <span>NO-SHOW REDUCTION</span><span class="marquee__dot"></span>
+      <span>UGC CREATIVES</span><span class="marquee__dot"></span>
+      <span>WEB DESIGN</span><span class="marquee__dot"></span>
+      <span>AI AGENTS</span><span class="marquee__dot"></span>
+      <span>LEAD CAPTURE</span><span class="marquee__dot"></span>
+      <span>AUTOMATION</span><span class="marquee__dot"></span>
+      <span>NO-SHOW REDUCTION</span><span class="marquee__dot"></span>
+      <span>UGC CREATIVES</span><span class="marquee__dot"></span>
+      <span>WEB DESIGN</span><span class="marquee__dot"></span>
+    </div>
+  </div>
+
+  <!-- ════════ PROBLEMS ════════ -->
+  <section class="problems" id="problems">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">THE PROBLEM</div>
+      <h2 class="section-title" data-animate="fade-up">
+        Are You Losing Revenue<br>to These Problems?
+      </h2>
+
+      <div class="problems__grid">
+        <div class="problem-card" data-animate="fade-up" data-delay="0">
+          <div class="problem-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="problem-card__title">Slow Follow-Up</h3>
+          <p class="problem-card__desc">Leads go cold because follow-up is slow or inconsistent. Every minute of delay drops your conversion rate by 10%.</p>
+          <div class="problem-card__stat">78% of leads buy from the first responder</div>
         </div>
 
-        <div class="scroll-cue"><div class="scroll-line"></div></div>
-    </section>
-
-    <!-- ===== LOGO MARQUEE ===== -->
-    <section class="logos-section">
-        <div class="container"><p class="logos-label">Trusted by growing businesses worldwide</p></div>
-        <div class="logos-track">
-            <div class="logos-slide">
-                <span class="logo-item">🏥 MedVista Clinic</span>
-                <span class="logo-item">⚖️ Harrison Legal</span>
-                <span class="logo-item">🏠 PrimeRealty Group</span>
-                <span class="logo-item">💄 GlowCo Beauty</span>
-                <span class="logo-item">👗 Threads & Co</span>
-                <span class="logo-item">💎 Aurelia Jewelry</span>
-                <span class="logo-item">🏥 MedVista Clinic</span>
-                <span class="logo-item">⚖️ Harrison Legal</span>
-                <span class="logo-item">🏠 PrimeRealty Group</span>
-                <span class="logo-item">💄 GlowCo Beauty</span>
-                <span class="logo-item">👗 Threads & Co</span>
-                <span class="logo-item">💎 Aurelia Jewelry</span>
-            </div>
+        <div class="problem-card" data-animate="fade-up" data-delay="100">
+          <div class="problem-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <h3 class="problem-card__title">Costly No-Shows</h3>
+          <p class="problem-card__desc">No-shows cost you thousands in lost appointments every month. Empty slots mean wasted marketing spend.</p>
+          <div class="problem-card__stat">$150K+ lost annually by average clinic</div>
         </div>
-    </section>
 
-    <!-- ===== MISSION / ABOUT ===== -->
-    <section class="mission" id="mission">
-        <div class="container">
-            <div class="mission-layout">
-                <p class="mission-text">
-                    We help enterprises reimagine lead conversion with our
-                    <span class="hl">AI Agents</span>, Smart
-                    <span class="hl-alt">Automations</span>, and
-                    Creative Intelligence. Unlock efficiency, growth, and
-                    innovation across every customer touchpoint.
-                </p>
-                <div class="mission-orb">
-                    <div class="orb-inner">
-                        <div class="orb-gradient"></div>
-                        <span class="orb-text">AI<br>Agents</span>
-                    </div>
-                </div>
-            </div>
+        <div class="problem-card" data-animate="fade-up" data-delay="200">
+          <div class="problem-card__icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="problem-card__title">Expensive Creatives</h3>
+          <p class="problem-card__desc">Creating fresh ad creatives is expensive and time-consuming. Photoshoots and agencies drain your budget.</p>
+          <div class="problem-card__stat">5× more creatives needed to avoid ad fatigue</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ===== PROBLEMS ===== -->
-    <section class="problems" id="problems">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">THE PROBLEM</span>
-                <h2>Are You Losing Revenue to<br><span class="gradient-text">These Common Problems?</span></h2>
+  <!-- ════════ CASE STUDIES / WORK ════════ -->
+  <section class="work" id="work">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">CASE STUDIES</div>
+      <h2 class="section-title" data-animate="fade-up">Selected Work</h2>
+
+      <div class="work__grid">
+        <!-- Case Study 1 -->
+        <article class="case-card" data-animate="fade-up" data-delay="0">
+          <div class="case-card__visual">
+            <div class="case-card__tag">AI Lead System</div>
+            <div class="case-card__mockup">
+              <div class="case-card__screen">
+                <div class="case-card__ui-row"><span class="dot dot--green"></span><span class="dot dot--yellow"></span><span class="dot dot--red"></span></div>
+                <div class="case-card__ui-dash">
+                  <div class="dash-sidebar">
+                    <div class="dash-nav-item dash-nav-item--active"></div>
+                    <div class="dash-nav-item"></div>
+                    <div class="dash-nav-item"></div>
+                    <div class="dash-nav-item"></div>
+                  </div>
+                  <div class="dash-main">
+                    <div class="dash-stat-row">
+                      <div class="dash-stat"><span class="dash-stat__val">847</span><span class="dash-stat__label">Leads</span></div>
+                      <div class="dash-stat"><span class="dash-stat__val">89%</span><span class="dash-stat__label">Response</span></div>
+                      <div class="dash-stat"><span class="dash-stat__val">1.4m</span><span class="dash-stat__label">Avg Time</span></div>
+                    </div>
+                    <div class="case-card__ui-chart">
+                      <div class="bar" style="--h:30%"></div>
+                      <div class="bar" style="--h:45%"></div>
+                      <div class="bar" style="--h:55%"></div>
+                      <div class="bar" style="--h:70%"></div>
+                      <div class="bar" style="--h:65%"></div>
+                      <div class="bar bar--accent" style="--h:95%"></div>
+                    </div>
+                    <div class="case-card__ui-label">Leads Captured ↑ 340%</div>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="problems-grid">
-                <div class="problem-card glass-card">
-                    <div class="card-vis"><div class="vis-orb a"></div>
-                        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="rgba(245,158,11,.25)" stroke-width="1.5" fill="none"/><path d="M24 14V26L30 30" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/></svg>
-                    </div>
-                    <h3>Slow Follow-Up</h3>
-                    <p>Leads go cold because follow-up is slow or inconsistent. Every minute of delay drops your conversion rate by 10%.</p>
-                    <div class="card-metric"><span class="big">78%</span><span>of leads buy from the first responder</span></div>
-                </div>
-                <div class="problem-card glass-card">
-                    <div class="card-vis"><div class="vis-orb b"></div>
-                        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="rgba(239,68,68,.25)" stroke-width="1.5" fill="none"/><path d="M17 31L24 17L31 31H17Z" stroke="#EF4444" stroke-width="2" fill="none"/><path d="M24 24V27" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="29" r="1" fill="#EF4444"/></svg>
-                    </div>
-                    <h3>Costly No-Shows</h3>
-                    <p>No-shows cost you thousands in lost appointments every month. Empty slots mean wasted marketing spend.</p>
-                    <div class="card-metric"><span class="big">$150K+</span><span>lost annually by average clinic</span></div>
-                </div>
-                <div class="problem-card glass-card">
-                    <div class="card-vis"><div class="vis-orb c"></div>
-                        <svg width="44" height="44" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="16" stroke="rgba(139,92,246,.25)" stroke-width="1.5" fill="none"/><rect x="16" y="18" width="16" height="12" rx="2" stroke="#8B5CF6" stroke-width="2" fill="none"/><path d="M20 24H28M20 27H25" stroke="#8B5CF6" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    </div>
-                    <h3>Expensive Creatives</h3>
-                    <p>Creating fresh ad creatives is expensive and time-consuming. Photoshoots and agencies drain your budget.</p>
-                    <div class="card-metric"><span class="big">5x</span><span>more creatives needed to avoid ad fatigue</span></div>
-                </div>
+          </div>
+          <div class="case-card__info">
+            <span class="case-card__category">Healthcare / Dental Clinic</span>
+            <h3 class="case-card__title">AI Lead Capture for MedVista Clinic</h3>
+            <p class="case-card__desc">Built an AI agent that responds to every inbound lead in under 2 minutes via WhatsApp, SMS, and email. Automated qualification and calendar booking.</p>
+            <div class="case-card__results">
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">+340%</span>
+                <span class="case-card__metric-label">Leads captured</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">28%</span>
+                <span class="case-card__metric-label">More bookings</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">&lt;2 min</span>
+                <span class="case-card__metric-label">Response time</span>
+              </div>
             </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="case-card case-card--reverse" data-animate="fade-up" data-delay="100">
+          <div class="case-card__visual">
+            <div class="case-card__tag">No-Show Reduction</div>
+            <div class="case-card__mockup">
+              <div class="case-card__screen case-card__screen--phone">
+                <div class="phone-header">
+                  <span class="phone-time">9:41</span>
+                  <span class="phone-status">Harrison Legal</span>
+                </div>
+                <div class="phone-chat">
+                  <div class="chat-msg chat-msg--bot">
+                    <span>Hi Sarah! This is a reminder for your consultation with Harrison Legal tomorrow at 2:00 PM. Reply YES to confirm or RESCHEDULE to pick a new time.</span>
+                  </div>
+                  <div class="chat-msg chat-msg--user">
+                    <span>YES</span>
+                  </div>
+                  <div class="chat-msg chat-msg--bot">
+                    <span>Great! You're confirmed for tomorrow at 2:00 PM. We'll send directions 1 hour before. See you there! ✓</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="case-card__info">
+            <span class="case-card__category">Legal / Law Firm</span>
+            <h3 class="case-card__title">No-Show Reduction for Harrison Legal</h3>
+            <p class="case-card__desc">Smart reminder sequences via SMS and WhatsApp. Automated reactivation campaigns for dormant leads. Recovered thousands in lost consultation revenue.</p>
+            <div class="case-card__results">
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">-30%</span>
+                <span class="case-card__metric-label">No-shows reduced</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">$47K</span>
+                <span class="case-card__metric-label">Revenue recovered</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">24/7</span>
+                <span class="case-card__metric-label">Auto reminders</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="case-card" data-animate="fade-up" data-delay="200">
+          <div class="case-card__visual">
+            <div class="case-card__tag">AI Creatives</div>
+            <div class="case-card__mockup">
+              <div class="case-card__screen case-card__screen--grid">
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-serum-1.png" alt="Beauty serum ad creative" loading="lazy">
+                </div>
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-cream-2.png" alt="Beauty cream ad creative" loading="lazy">
+                </div>
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-model-3.png" alt="Beauty model ad creative" loading="lazy">
+                </div>
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-lip-4.png" alt="Lip product ad creative" loading="lazy">
+                </div>
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-face-5.png" alt="Face product ad creative" loading="lazy">
+                </div>
+                <div class="creative-thumb">
+                  <img src="assets/creatives/beauty-set-6.png" alt="Beauty set ad creative" loading="lazy">
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="case-card__info">
+            <span class="case-card__category">D2C / Beauty & Skincare</span>
+            <h3 class="case-card__title">AI Creative Pack for GlowCo Beauty</h3>
+            <p class="case-card__desc">Produced 40 AI product images + 10 UGC video ads per month for Meta and TikTok. Replaced expensive photoshoots with AI-generated scroll-stopping content.</p>
+            <div class="case-card__results">
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">10×</span>
+                <span class="case-card__metric-label">More creatives</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">1/5</span>
+                <span class="case-card__metric-label">Cost reduction</span>
+              </div>
+              <div class="case-card__metric">
+                <span class="case-card__metric-val">50+</span>
+                <span class="case-card__metric-label">Monthly assets</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SERVICES ════════ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">WHAT WE BUILD</div>
+      <h2 class="section-title" data-animate="fade-up">Our Services</h2>
+
+      <div class="services__grid">
+        <div class="service-card" data-animate="fade-up" data-delay="0">
+          <div class="service-card__num">01</div>
+          <h3 class="service-card__title">Lead Capture & Follow-Up</h3>
+          <p class="service-card__desc">AI agent responds to every lead in under 2 minutes via WhatsApp, SMS, or email. Qualifies and books appointments 24/7.</p>
+          <ul class="service-card__tags">
+            <li>WhatsApp</li><li>SMS</li><li>Email</li><li>Calendar</li>
+          </ul>
+          <div class="service-card__result">20-40% more booked consultations</div>
         </div>
-    </section>
 
-    <!-- ===== SERVICES — BENTO ===== -->
-    <section class="services" id="services">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">OUR SOLUTIONS</span>
-                <h2>What Sets <span class="gradient-text">Callora</span> Apart</h2>
-                <p class="section-sub">Smarter, faster, and more effective than hiring agencies or doing it yourself.</p>
-            </div>
-            <div class="bento">
-                <div class="bento-card bento-lg glass-card">
-                    <div class="bento-vis">
-                        <div class="bento-orb"></div>
-                        <div class="bento-lines"><div class="bl"></div><div class="bl"></div><div class="bl"></div></div>
-                    </div>
-                    <div class="bento-body">
-                        <span class="bento-for">For Clinics, Lawyers, Real Estate</span>
-                        <h3>Lead Capture &amp; Follow-Up System</h3>
-                        <p>AI agent responds to every lead in under 2 minutes via WhatsApp, SMS, or email. Asks qualifying questions and books appointments directly into your calendar — 24/7.</p>
-                        <div class="bento-res"><strong>20-40%</strong> more booked consultations from the same ad spend</div>
-                        <div class="bento-tags"><span>WhatsApp</span><span>SMS</span><span>Email</span><span>Calendar</span></div>
-                    </div>
-                </div>
-                <div class="bento-card bento-lg glass-card">
-                    <div class="bento-vis">
-                        <div class="bento-orb orange"></div>
-                        <div class="bento-rings"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring-dot"></div></div>
-                    </div>
-                    <div class="bento-body">
-                        <span class="bento-for">For Appointment-Based Businesses</span>
-                        <h3>No-Show Reduction &amp; Reactivation Engine</h3>
-                        <p>Smart reminder sequences + automated reactivation campaigns for old leads. Recover revenue you're leaving on the table.</p>
-                        <div class="bento-res"><strong>15-30%</strong> reduction in no-shows + recovered dormant leads</div>
-                        <div class="bento-tags"><span>Reminders</span><span>Reactivation</span><span>Analytics</span></div>
-                    </div>
-                </div>
-                <div class="bento-card bento-md glass-card">
-                    <div class="bento-vis sm">
-                        <div class="bento-bars"><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div></div>
-                    </div>
-                    <div class="bento-body">
-                        <span class="bento-for">For D2C Ecommerce Brands</span>
-                        <h3>UGC + AI Creative Packs</h3>
-                        <p>20-40 AI product images + 5-10 UGC video ads monthly, ready for Meta/TikTok.</p>
-                        <div class="bento-res"><strong>10x</strong> more creatives at 1/5 the cost</div>
-                    </div>
-                </div>
-                <div class="bento-card bento-sm glass-card bento-cta-card">
-                    <h3>Ready to get started?</h3>
-                    <p>Let's make this happen. We're ready when you are.</p>
-                    <div class="bento-btns">
-                        <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" class="btn-glow sm">Get Started</a>
-                        <a href="#contact" class="btn-ghost sm">Get in touch</a>
-                    </div>
-                </div>
-            </div>
+        <div class="service-card" data-animate="fade-up" data-delay="100">
+          <div class="service-card__num">02</div>
+          <h3 class="service-card__title">No-Show Reduction</h3>
+          <p class="service-card__desc">Smart reminder sequences + automated reactivation campaigns for old leads. Recover revenue you're leaving on the table.</p>
+          <ul class="service-card__tags">
+            <li>Reminders</li><li>Reactivation</li><li>Analytics</li>
+          </ul>
+          <div class="service-card__result">15-30% reduction in no-shows</div>
         </div>
-    </section>
 
-    <!-- ===== HOW IT WORKS — STICKY OVERLAY CARDS ===== -->
-    <section class="steps-section" id="how-it-works">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">STEPS TO USE</span>
-                <h2>3 Steps to <span class="gradient-text">Kickstart</span></h2>
-                <p class="section-sub">From setup to measurable success — made effortless in three steps.</p>
-            </div>
-
-            <div class="steps-tabs">
-                <div class="step-tab active" data-step="0"><span>01.</span><div class="tab-bar"><div class="tab-fill"></div></div></div>
-                <div class="step-tab" data-step="1"><span>02.</span><div class="tab-bar"><div class="tab-fill"></div></div></div>
-                <div class="step-tab" data-step="2"><span>03.</span><div class="tab-bar"><div class="tab-fill"></div></div></div>
-            </div>
-
-            <div class="steps-stack-wrapper">
-                <div class="step-card glass-card" data-idx="0">
-                    <div class="sc-inner">
-                        <div class="sc-text">
-                            <span class="sc-dur">30 minutes</span>
-                            <h3>Discovery Call — Map Your Funnel</h3>
-                            <p>We analyze your current lead flow, identify bottlenecks, and show you exactly where revenue is leaking. You'll leave with a clear action plan — even if you don't work with us.</p>
-                            <ul class="sc-checks">
-                                <li><span class="ck">✓</span>Identify your biggest revenue leaks</li>
-                                <li><span class="ck">✓</span>Get a custom action plan for free</li>
-                                <li><span class="ck">✓</span>No obligation, no pressure</li>
-                            </ul>
-                        </div>
-                        <div class="sc-vis">
-                            <div class="sc-orb o1"></div>
-                            <svg class="sc-icon" width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="rgba(245,158,11,.2)" stroke-width="1.5" fill="none"/><path d="M24 32C24 27.58 27.58 24 32 24C36.42 24 40 27.58 40 32C40 36.42 36.42 40 32 40" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4" fill="#F59E0B"/></svg>
-                        </div>
-                    </div>
-                </div>
-                <div class="step-card glass-card" data-idx="1">
-                    <div class="sc-inner">
-                        <div class="sc-text">
-                            <span class="sc-dur">7-14 days</span>
-                            <h3>Done-For-You Build — Zero Work On Your End</h3>
-                            <p>We design, build, and deploy your entire AI system. Custom-tailored to your business and workflow. Just answer a few questions and give us access.</p>
-                            <ul class="sc-checks">
-                                <li><span class="ck">✓</span>Custom-built for your exact setup</li>
-                                <li><span class="ck">✓</span>Full integration with your tools</li>
-                                <li><span class="ck">✓</span>Launch-ready in under 2 weeks</li>
-                            </ul>
-                        </div>
-                        <div class="sc-vis">
-                            <div class="sc-orb o2"></div>
-                            <svg class="sc-icon" width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="rgba(139,92,246,.2)" stroke-width="1.5" fill="none"/><path d="M22 32L29 39L44 24" stroke="#8B5CF6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                    </div>
-                </div>
-                <div class="step-card glass-card" data-idx="2">
-                    <div class="sc-inner">
-                        <div class="sc-text">
-                            <span class="sc-dur">Ongoing</span>
-                            <h3>Ongoing Optimization — We Scale With You</h3>
-                            <p>We monitor performance daily, fine-tune AI responses, and add new features as you grow. You focus on business — we handle the tech.</p>
-                            <ul class="sc-checks">
-                                <li><span class="ck">✓</span>Daily monitoring &amp; optimization</li>
-                                <li><span class="ck">✓</span>New features as you scale</li>
-                                <li><span class="ck">✓</span>Dedicated support team</li>
-                            </ul>
-                        </div>
-                        <div class="sc-vis">
-                            <div class="sc-orb o3"></div>
-                            <svg class="sc-icon" width="64" height="64" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="28" stroke="rgba(6,182,212,.2)" stroke-width="1.5" fill="none"/><path d="M18 40L26 32L34 36L46 24" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46" cy="24" r="4" fill="#06B6D4"/></svg>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="service-card" data-animate="fade-up" data-delay="200">
+          <div class="service-card__num">03</div>
+          <h3 class="service-card__title">UGC + AI Creative Packs</h3>
+          <p class="service-card__desc">20-40 AI product images + 5-10 UGC video ads monthly, ready for Meta/TikTok. 10× more creatives at 1/5 the cost.</p>
+          <ul class="service-card__tags">
+            <li>AI Images</li><li>UGC Videos</li><li>Meta Ads</li><li>TikTok</li>
+          </ul>
+          <div class="service-card__result">10× more creatives at 1/5 the cost</div>
         </div>
-    </section>
 
-    <!-- ===== WHO IT'S FOR ===== -->
-    <section class="who" id="who">
-        <div class="container">
-            <div class="section-header">
-                <span class="tag">IDEAL CLIENTS</span>
-                <h2>Built for Businesses That<br><span class="gradient-text">Are Ready to Scale</span></h2>
-            </div>
-            <div class="who-grid">
-                <div class="who-card glass-card">
-                    <div class="who-head"><div class="who-orb amber"></div><h3>Local High-Ticket Services</h3></div>
-                    <ul>
-                        <li><span class="ck amber">✓</span>Dental &amp; cosmetic clinics</li>
-                        <li><span class="ck amber">✓</span>Law firms &amp; consultants</li>
-                        <li><span class="ck amber">✓</span>Real estate teams</li>
-                        <li><span class="ck amber">✓</span>Aesthetic &amp; wellness centers</li>
-                    </ul>
-                    <div class="who-ideal amber">
-                        <strong>Ideal if:</strong>
-                        <p>You spend on ads, get 30+ leads/week, and lose business to slow follow-up or no-shows.</p>
-                    </div>
-                </div>
-                <div class="who-card glass-card">
-                    <div class="who-head"><div class="who-orb purple"></div><h3>D2C Ecommerce Brands</h3></div>
-                    <ul>
-                        <li><span class="ck purple">✓</span>Fashion &amp; apparel</li>
-                        <li><span class="ck purple">✓</span>Beauty &amp; skincare</li>
-                        <li><span class="ck purple">✓</span>Jewelry &amp; accessories</li>
-                        <li><span class="ck purple">✓</span>Health &amp; wellness products</li>
-                    </ul>
-                    <div class="who-ideal purple">
-                        <strong>Ideal if:</strong>
-                        <p>You run Meta/TikTok ads, do $20k+/month revenue, and need constant fresh creatives.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="service-card" data-animate="fade-up" data-delay="300">
+          <div class="service-card__num">04</div>
+          <h3 class="service-card__title">Website Design & Development</h3>
+          <p class="service-card__desc">Professional, high-converting websites built for local businesses. Multi-page, mobile-optimized, with booking integration.</p>
+          <ul class="service-card__tags">
+            <li>Responsive</li><li>SEO</li><li>Booking</li><li>Analytics</li>
+          </ul>
+          <div class="service-card__result">Your 24/7 digital storefront</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- ===== PROOF ===== -->
-    <section class="proof" id="proof">
-        <div class="container">
-            <div class="proof-card glass-card">
-                <div class="proof-glow"></div>
-                <span class="tag">WHY CALLORA</span>
-                <h2>Built by AI Engineers Who<br><span class="gradient-text">Understand Business</span></h2>
-                <p class="proof-p">We're not a typical dev shop. We combine <strong>3+ years of AI/ML engineering</strong> with deep understanding of sales funnels, ad performance, and customer behavior. Every system we build is designed for one thing: <strong>measurable business outcomes</strong>.</p>
-                <div class="proof-nums">
-                    <div class="pn"><span class="pn-v">3+</span><span class="pn-l">Years AI/ML<br>Engineering</span></div>
-                    <div class="pn-div"></div>
-                    <div class="pn"><span class="pn-v">&lt;2min</span><span class="pn-l">Avg Lead<br>Response</span></div>
-                    <div class="pn-div"></div>
-                    <div class="pn"><span class="pn-v">24/7</span><span class="pn-l">Always-On<br>AI Systems</span></div>
-                </div>
-                <div class="proof-pilot">
-                    <div class="badge-dot"></div>
-                    <span>Currently onboarding pilot clients. Limited spots for discounted implementation.</span>
-                </div>
-            </div>
+  <!-- ════════ PROCESS ════════ -->
+  <section class="process" id="process">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">HOW IT WORKS</div>
+      <h2 class="section-title" data-animate="fade-up">3 Steps to Launch</h2>
+
+      <div class="process__timeline">
+        <div class="process__line" aria-hidden="true">
+          <div class="process__line-fill" id="processLineFill"></div>
         </div>
-    </section>
 
-    <!-- ===== FINAL CTA ===== -->
-    <section class="final-cta" id="contact">
-        <div class="cta-aurora"></div>
-        <div class="cta-aurora-2"></div>
-        <div class="container">
-            <div class="cta-inner">
-                <span class="cta-tag">LET'S WORK TOGETHER</span>
-                <h2>Step Into <span class="gradient-text">Callora</span><br>The Future of AI Automation</h2>
-                <p>Everything your business needs to convert more leads — in one powerful system. Book a free 30-minute call and see exactly what we'd build for you.</p>
-
-                <div class="cta-features">
-                    <div class="cta-feature glass">
-                        <div class="cta-feat-icon amber">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-                        </div>
-                        <div class="cta-feat-text">
-                            <strong>Free Strategy Call</strong>
-                            <span>30-min deep dive into your business</span>
-                        </div>
-                    </div>
-                    <div class="cta-feature glass">
-                        <div class="cta-feat-icon purple">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#8B5CF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <div class="cta-feat-text">
-                            <strong>Custom Action Plan</strong>
-                            <span>Tailored roadmap you keep for free</span>
-                        </div>
-                    </div>
-                    <div class="cta-feature glass">
-                        <div class="cta-feat-icon cyan">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </div>
-                        <div class="cta-feat-text">
-                            <strong>Launch in 14 Days</strong>
-                            <span>From call to live system, fast</span>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" class="btn-glow lg">
-                    <span>Book Your Free 30-Min Strategy Call</span>
-                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </a>
-                <p class="cta-email">Or email us at <a href="mailto:harshgupta@callora.in">harshgupta@callora.in</a></p>
-                <div class="trust-row">
-                    <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Free 30-min call</span>
-                    <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> No obligation</span>
-                    <span><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7L5.5 10.5L12 4" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Custom plan</span>
-                </div>
-            </div>
+        <div class="process-step" data-animate="fade-up" data-delay="0">
+          <div class="process-step__marker">
+            <span class="process-step__num">01</span>
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__time">30 minutes</div>
+            <h3 class="process-step__title">Discovery Call</h3>
+            <p class="process-step__desc">We analyze your current lead flow, identify bottlenecks, and show you exactly where revenue is leaking. You leave with a clear action plan — free.</p>
+            <ul class="process-step__checks">
+              <li>Identify your biggest revenue leaks</li>
+              <li>Get a custom action plan for free</li>
+              <li>No obligation, no pressure</li>
+            </ul>
+          </div>
         </div>
-    </section>
 
-    <!-- ===== FOOTER ===== -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <span class="logo-text">CALLORA</span>
-                    <p>AI-powered automation systems that turn leads into customers, reduce no-shows, and supercharge your creative output.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Navigation</h4>
-                    <a href="#services">Services</a>
-                    <a href="#how-it-works">How It Works</a>
-                    <a href="#who">Who It's For</a>
-                    <a href="#proof">About</a>
-                </div>
-                <div class="footer-col">
-                    <h4>Contact</h4>
-                    <a href="mailto:harshgupta@callora.in">harshgupta@callora.in</a>
-                    <a href="https://calendly.com/harshgupta-callora/30min" target="_blank">Book a Call</a>
-                    <a href="https://www.linkedin.com/company/108131781" target="_blank">LinkedIn</a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>All rights reserved for @CALLORA</span>
-                <span>Based in India · Serving UK, US, UAE</span>
-                <div class="footer-socials">
-                    <a href="https://www.linkedin.com/company/108131781" target="_blank" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="1" y="1" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M6 8V14M6 5.5V5.51M10 14V10.5C10 9.67 10.67 9 11.5 9C12.33 9 13 9.67 13 10.5V14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                    <a href="mailto:harshgupta@callora.in" aria-label="Email"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><rect x="2" y="4" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M2 6L10 11L18 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                </div>
-            </div>
+        <div class="process-step" data-animate="fade-up" data-delay="150">
+          <div class="process-step__marker">
+            <span class="process-step__num">02</span>
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__time">7–14 days</div>
+            <h3 class="process-step__title">Done-For-You Build</h3>
+            <p class="process-step__desc">We design, build, and deploy your entire AI system. Custom-tailored to your business. Just answer a few questions and give us access.</p>
+            <ul class="process-step__checks">
+              <li>Custom-built for your exact setup</li>
+              <li>Full integration with your tools</li>
+              <li>Launch-ready in under 2 weeks</li>
+            </ul>
+          </div>
         </div>
-    </footer>
 
-    <script src="script.js"></script>
+        <div class="process-step" data-animate="fade-up" data-delay="300">
+          <div class="process-step__marker">
+            <span class="process-step__num">03</span>
+          </div>
+          <div class="process-step__content">
+            <div class="process-step__time">Ongoing</div>
+            <h3 class="process-step__title">Optimize & Scale</h3>
+            <p class="process-step__desc">We monitor performance daily, fine-tune AI responses, and add new features as you grow. You focus on business — we handle the tech.</p>
+            <ul class="process-step__checks">
+              <li>Daily monitoring & optimization</li>
+              <li>New features as you scale</li>
+              <li>Dedicated support team</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ TEAM ════════ -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">THE TEAM</div>
+      <h2 class="section-title" data-animate="fade-up">
+        Built by AI Engineers Who<br>Understand Business
+      </h2>
+      <p class="section-sub" data-animate="fade-up">
+        We combine 3+ years of AI/ML engineering with deep understanding of sales funnels, ad performance, and customer behavior. Every system we build is designed for one thing: measurable business outcomes.
+      </p>
+
+      <div class="team__grid">
+        <div class="team-card" data-animate="fade-up" data-delay="0">
+          <div class="team-card__avatar">
+            <div class="team-card__avatar-placeholder">HG</div>
+          </div>
+          <h3 class="team-card__name">Harsh Gupta</h3>
+          <span class="team-card__role">Founder & AI Engineer</span>
+          <p class="team-card__bio">3+ years in AI/ML engineering. Builds the AI agents and automation pipelines that power every Callora system.</p>
+          <div class="team-card__links">
+            <a href="https://www.linkedin.com/company/108131781" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="mailto:harshgupta@callora.in" aria-label="Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="team-card" data-animate="fade-up" data-delay="100">
+          <div class="team-card__avatar">
+            <div class="team-card__avatar-placeholder" style="--hue:180">IT</div>
+          </div>
+          <h3 class="team-card__name">Ian Tameri</h3>
+          <span class="team-card__role">Co-Founder & Strategy</span>
+          <p class="team-card__bio">Business strategy and client success. Ensures every AI system we build is aligned with real business goals and delivers measurable outcomes.</p>
+          <div class="team-card__links">
+            <a href="https://agency.callora.in" target="_blank" rel="noopener" aria-label="Website">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="team__stats" data-animate="fade-up">
+        <div class="team__stat-item">
+          <span class="team__stat-val">3+</span>
+          <span class="team__stat-label">Years AI/ML Engineering</span>
+        </div>
+        <div class="team__stat-item">
+          <span class="team__stat-val">&lt;2min</span>
+          <span class="team__stat-label">Avg Lead Response</span>
+        </div>
+        <div class="team__stat-item">
+          <span class="team__stat-val">24/7</span>
+          <span class="team__stat-label">Always-On AI Systems</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CLIENTS ════════ -->
+  <section class="clients">
+    <div class="container">
+      <div class="section-label" data-animate="fade-up">BUILT FOR</div>
+      <h2 class="section-title" data-animate="fade-up">Who We Work With</h2>
+
+      <div class="clients__grid">
+        <div class="client-card" data-animate="fade-up" data-delay="0">
+          <h3 class="client-card__title">Local High-Ticket Services</h3>
+          <ul class="client-card__list">
+            <li>Dental & cosmetic clinics</li>
+            <li>Law firms & consultants</li>
+            <li>Real estate teams</li>
+            <li>Aesthetic & wellness centers</li>
+          </ul>
+          <div class="client-card__ideal">
+            <strong>IDEAL IF:</strong> You spend on ads, get 30+ leads/week, and lose business to slow follow-up or no-shows.
+          </div>
+        </div>
+
+        <div class="client-card" data-animate="fade-up" data-delay="100">
+          <h3 class="client-card__title">D2C Ecommerce Brands</h3>
+          <ul class="client-card__list">
+            <li>Fashion & apparel</li>
+            <li>Beauty & skincare</li>
+            <li>Jewelry & accessories</li>
+            <li>Health & wellness products</li>
+          </ul>
+          <div class="client-card__ideal">
+            <strong>IDEAL IF:</strong> You run Meta/TikTok ads, do $20k+/month revenue, and need constant fresh creatives.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CONTACT ════════ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__split">
+        <div class="contact__left" data-animate="fade-up">
+          <div class="section-label">LET'S TALK</div>
+          <h2 class="section-title">Start Your<br>AI Transformation</h2>
+          <p class="contact__desc">
+            Book a free 30-minute strategy call. We'll analyze your funnel, identify revenue leaks, and give you a custom action plan — even if you don't work with us.
+          </p>
+          <div class="contact__info">
+            <div class="contact__info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+              <a href="mailto:harshgupta@callora.in">harshgupta@callora.in</a>
+            </div>
+            <div class="contact__info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Based in India · Serving UK, US, UAE</span>
+            </div>
+            <div class="contact__info-row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Free 30-min call · No obligation · Custom plan</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__right" data-animate="fade-up" data-delay="200">
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/placeholder" method="POST">
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="cf-name">Name</label>
+              <input class="contact-form__input" type="text" id="cf-name" name="name" required autocomplete="name" placeholder="Your name">
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="cf-email">Email</label>
+              <input class="contact-form__input" type="email" id="cf-email" name="email" required autocomplete="email" placeholder="you@company.com">
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="cf-business">Business Type</label>
+              <select class="contact-form__input contact-form__select" id="cf-business" name="business_type">
+                <option value="" disabled selected>Select your industry</option>
+                <option value="clinic">Dental / Cosmetic Clinic</option>
+                <option value="legal">Law Firm / Consultant</option>
+                <option value="realestate">Real Estate</option>
+                <option value="wellness">Aesthetic / Wellness</option>
+                <option value="ecommerce">D2C Ecommerce</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="contact-form__group">
+              <label class="contact-form__label" for="cf-message">Message</label>
+              <textarea class="contact-form__input contact-form__textarea" id="cf-message" name="message" rows="4" placeholder="Tell us about your business and what you're looking for..."></textarea>
+            </div>
+            <button class="btn btn--primary btn--full" type="submit">
+              Send Message
+              <svg class="btn__arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <span class="footer__logo">CALLORA<span class="blink">_</span></span>
+          <p class="footer__tagline">AI-powered automation systems that turn leads into customers.</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4 class="footer__col-title">Navigation</h4>
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#team">Team</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer__col">
+            <h4 class="footer__col-title">Connect</h4>
+            <a href="mailto:harshgupta@callora.in">Email</a>
+            <a href="https://calendly.com/harshgupta-callora/30min" target="_blank" rel="noopener">Book a Call</a>
+            <a href="https://www.linkedin.com/company/108131781" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>&copy; 2026 Callora. All rights reserved.</span>
+        <span>Based in India · Serving UK, US, UAE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
